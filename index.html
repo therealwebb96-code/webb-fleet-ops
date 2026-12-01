@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Webb Fleet Ops — Flat-Fee Freight Dispatch &amp; Fleet Profit Operations</title>
+<style>
+  :root {
+    --bg: #f0f2f5;
+    --white: #ffffff;
+    --navy: #0f172a;
+    --navy2: #1e293b;
+    --blue: #1877f2;
+    --blue-dark: #145dbf;
+    --green: #16a34a;
+    --gold: #d97706;
+    --text: #1c1e21;
+    --muted: #606770;
+    --border: #dadde1;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+
+  /* Clean Facebook-Simple Sticky Nav */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--white); border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .nav-inner {
+    max-width: 1120px; margin: 0 auto; padding: 12px 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy); }
+  .brand-mark {
+    width: 36px; height: 36px; border-radius: 10px; background: var(--navy); color: #f5b942;
+    display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px;
+  }
+  .brand-text { font-size: 18px; font-weight: 900; letter-spacing: -0.3px; }
+  .brand-sub { font-size: 11px; color: var(--muted); font-weight: 600; display: block; margin-top: -2px; }
+
+  .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .nav-links a {
+    text-decoration: none; color: var(--text); font-size: 13.5px; font-weight: 700;
+    padding: 8px 12px; border-radius: 8px; transition: background 0.15s;
+  }
+  .nav-links a:hover { background: #e4e6eb; }
+  .nav-cta {
+    background: var(--blue) !important; color: #fff !important;
+    padding: 9px 15px !important; border-radius: 8px !important;
+  }
+  .nav-cta:hover { background: var(--blue-dark) !important; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #172554 100%);
+    color: #fff; padding: 54px 18px 50px;
+  }
+  .hero-inner {
+    max-width: 1120px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 28px; align-items: center;
+  }
+  @media (max-width: 860px) { .hero-inner { grid-template-columns: 1fr; } }
+  .eyebrow {
+    display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase;
+    background: rgba(245, 185, 66, 0.16); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.4);
+    padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
+  }
+  .hero h1 { font-size: 36px; font-weight: 900; line-height: 1.15; letter-spacing: -0.6px; margin-bottom: 14px; }
+  .hero p { font-size: 16px; color: #cbd5e1; margin-bottom: 22px; max-width: 580px; }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block; background: var(--blue); color: #fff; text-decoration: none;
+    font-weight: 800; font-size: 15px; padding: 13px 22px; border-radius: 10px;
+    border: none; cursor: pointer; transition: background 0.15s;
+  }
+  .btn-primary:hover { background: var(--blue-dark); }
+  .btn-outline {
+    display: inline-block; background: rgba(255,255,255,0.1); color: #fff; text-decoration: none;
+    font-weight: 800; font-size: 15px; padding: 13px 20px; border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.18); }
+
+  .trust-strip {
+    display: flex; flex-wrap: wrap; gap: 16px; margin-top: 22px; font-size: 13px; color: #e2e8f0; font-weight: 600;
+  }
+  .trust-strip span { display: flex; align-items: center; gap: 6px; }
+
+  /* Hero Interactive Calculator Card */
+  .calc-card {
+    background: var(--white); color: var(--text); border-radius: 14px; padding: 22px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+  }
+  .calc-card h2 { font-size: 17px; font-weight: 900; color: var(--navy); margin-bottom: 4px; }
+  .calc-card .csub { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+  .slider-grp { margin-bottom: 14px; }
+  .slider-lbl { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  input[type="range"] { width: 100%; accent-color: var(--blue); cursor: pointer; }
+  .calc-results {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;
+  }
+  .cbox { background: var(--bg); border-radius: 10px; padding: 11px; text-align: center; }
+  .cbox .k { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+  .cbox .v { font-size: 19px; font-weight: 900; margin-top: 2px; }
+  .save-banner {
+    margin-top: 12px; background: #dcfce7; border: 1px solid #86efac; color: #166534;
+    border-radius: 10px; padding: 11px; text-align: center; font-size: 14px; font-weight: 800;
+  }
+
+  /* Sections */
+  section { max-width: 1120px; margin: 28px auto; padding: 0 18px; }
+  .sec-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 28px 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .sec-head { margin-bottom: 20px; }
+  .sec-head h2 { font-size: 24px; font-weight: 900; color: var(--navy); letter-spacing: -0.3px; }
+  .sec-head p { font-size: 14.5px; color: var(--muted); margin-top: 4px; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  @media (max-width: 860px) { .grid-3, .grid-4, .grid-2 { grid-template-columns: 1fr; } }
+
+  .feat {
+    background: var(--bg); border-radius: 10px; padding: 18px; border: 1px solid #e4e6eb;
+  }
+  .feat-icon { font-size: 22px; margin-bottom: 8px; }
+  .feat h3 { font-size: 15.5px; font-weight: 800; color: var(--navy); margin-bottom: 5px; }
+  .feat p { font-size: 13.5px; color: var(--muted); }
+
+  /* Pricing Cards */
+  .price-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .price-card.pop {
+    background: #eff6ff; border: 2px solid var(--blue);
+  }
+  .p-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--blue); margin-bottom: 6px; }
+  .p-amt { font-size: 28px; font-weight: 900; color: var(--navy); }
+  .p-amt span { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .p-list { list-style: none; margin: 14px 0; font-size: 13px; color: var(--text); }
+  .p-list li { padding: 4px 0; }
+
+  /* Audit Form */
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 680px) { .form-grid { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 12.5px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  input, select {
+    width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px;
+    font-size: 14px; background: #fff;
+  }
+  input:focus, select:focus { outline: none; border-color: var(--blue); }
+  .form-out {
+    display: none; margin-top: 14px; background: #dcfce7; border: 1px solid #86efac;
+    border-radius: 10px; padding: 14px; font-size: 13.5px; color: #14532d;
+  }
+
+  /* FAQ Accordion */
+  details {
+    background: var(--bg); border: 1px solid #e4e6eb; border-radius: 10px;
+    padding: 14px 16px; margin-bottom: 10px; cursor: pointer;
+  }
+  summary { font-weight: 800; font-size: 14.5px; color: var(--navy); }
+  details p { margin-top: 8px; font-size: 13.5px; color: var(--muted); }
+
+  footer {
+    text-align: center; padding: 28px 18px 40px; color: var(--muted); font-size: 13px;
+  }
+  footer strong { color: var(--navy); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="brand">
+      <div class="brand-mark">W</div>
+      <div>
+        <span class="brand-text">Webb Fleet Ops</span>
+        <span class="brand-sub">Veteran-Led Flat-Fee Dispatch • Las Vegas, NV</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#how">How It Works</a>
+      <a href="#shield">Detention Shield</a>
+      <a href="#pricing">Flat Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="tel:7252359163">📞 (725) 235-9163</a>
+      <a href="#audit" class="nav-cta">Free 5-Load Audit</a>
+    </div>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Built For 2–5 Truck Reefer &amp; Flatbed Fleets • 48 States</div>
+      <h1>Stop Paying 8% Dispatch Fees. Keep 100% of Your Growth.</h1>
+      <p>Percentage dispatchers punish you every time your trucks gross more. Webb Fleet Ops runs your load negotiations, carrier packets, detention recovery, and Friday profit reports for one transparent flat monthly subscription.</p>
+      <div class="hero-btns">
+        <a href="#audit" class="btn-primary">Get Your Free 5-Load Profit &amp; Leak Audit</a>
+        <a href="tel:7252359163" class="btn-outline">Call / Text: (725) 235-9163</a>
+      </div>
+      <div class="trust-strip">
+        <span>✅ Zero Forced Dispatch</span>
+        <span>✅ You Approve Every Load</span>
+        <span>✅ Factoring Pays You Directly</span>
+        <span>✅ $250 7-Day Proof Trial (100% Guarantee)</span>
+        <span>🕒 Dispatch Desk: Mon–Fri 5AM–2PM PST (8AM–5PM EST) • Sat–Sun 6AM–1PM PST • Text 24/7</span>
+      </div>
+    </div>
+
+    <div class="calc-card">
+      <h2>Percentage vs. Flat-Fee Savings Calculator</h2>
+      <div class="csub">Slide your fleet size &amp; monthly gross per truck to see what 8% dispatchers cost you:</div>
+      <div class="slider-grp">
+        <div class="slider-lbl"><span>Number of Trucks:</span><span id="lblTrucks">3 Trucks</span></div>
+        <input type="range" id="inTrucks" min="1" max="15" value="3" oninput="calcSavings()" />
+      </div>
+      <div class="slider-grp">
+        <div class="slider-lbl"><span>Monthly Gross Per Truck:</span><span id="lblGross">$22,000 / mo</span></div>
+        <input type="range" id="inGross" min="14000" max="32000" step="1000" value="22000" oninput="calcSavings()" />
+      </div>
+      <div class="calc-results">
+        <div class="cbox"><div class="k">8% Dispatcher Cost/Mo</div><div class="v" style="color:#dc2626;" id="outPct">$5,280</div></div>
+        <div class="cbox"><div class="k">Webb Fleet Ops Flat/Mo</div><div class="v" style="color:#1877f2;" id="outFlat">$2,700</div></div>
+      </div>
+      <div class="save-banner" id="outSave">You Keep $2,580/mo ($30,960/yr) Extra in Your Pocket!</div>
+    </div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="sec-card">
+    <div class="sec-head">
+      <h2>How Webb Fleet Ops Works (3 Simple Steps)</h2>
+      <p>No long-term lock-ins, no hidden percentages, and zero guesswork.</p>
+    </div>
+    <div class="grid-3">
+      <div class="feat">
+        <div class="feat-icon">1️⃣</div>
+        <h3>Free 5-Load Profit &amp; Leak Audit</h3>
+        <p>Send us your last 5 rate confirmations. We break down your true net-per-mile against live state diesel, deadhead traps, and missed detention — 100% free.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">2️⃣</div>
+        <h3>$250 7-Day Proof Trial</h3>
+        <p>Test us live on the road for 7 days for $250 flat (100% money-back guarantee). Love the numbers? That $250 credits straight toward Month 1.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">📱</div>
+        <h3>Your Private Mobile Fleet App + Friday Savings</h3>
+        <p>Every paid client gets a private mobile portal added right to their iPhone/Android home screen — storing every Weekly Friday, Bi-Weekly, and Monthly Cumulative Savings Report permanently.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="shield">
+  <div class="sec-card">
+    <div class="sec-head">
+      <h2>What Competitors Don't Do For You</h2>
+      <p>We don't just click load boards — we protect your wallet on every single mile.</p>
+    </div>
+    <div class="grid-4">
+      <div class="feat">
+        <div class="feat-icon">🛡️</div>
+        <h3>Detention &amp; $75K Bond Shield</h3>
+        <p>We require written $75/hr detention (after 2 hrs), $250 TONU, and $300 layover on the rate con — backed by ELD timestamps &amp; 48-hr BMC-84 surety bond notices.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">⛽</div>
+        <h3>Live State Diesel &amp; Black-Hole Math</h3>
+        <p>We calculate live state fuel prices and outbound load-to-truck ratios before booking so your trucks never get stranded in cheap dead zones.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">📁</div>
+        <h3>Packets, RMIS &amp; 24-Hr Factoring</h3>
+        <p>We handle broker packets, Highway/RMIS setups, check-calls, and clean per-truck BOL/POD folders so your factoring company pays fast.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">📱</div>
+        <h3>Private Client App &amp; Cost Slashing</h3>
+        <p>Track all past weekly/monthly savings in your private Webb Fleet Ops phone app — plus get our fuel card, 90-day insurance, and refi savings roadmap.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="sec-card">
+    <div class="sec-head">
+      <h2>Transparent Flat-Fee Fleet Pricing</h2>
+      <p>Start with a $250 7-Day Proof Trial (100% Money-Back Guarantee). Equipment: Reefer • Flatbed • Step Deck • Dry Van • Power Only.</p>
+    </div>
+    <div class="grid-3">
+      <div class="price-card">
+        <div>
+          <div class="p-tag">Owner-Operators (1–2 Trucks)</div>
+          <div class="p-amt">$1,000 <span>/ truck / mo</span></div>
+          <ul class="p-list">
+            <li>✔️ Zero percentage cuts — keep 100% of rate wins</li>
+            <li>✔️ Written Detention, TONU &amp; Layover enforcement</li>
+            <li>✔️ Full broker packets, credit checks &amp; check-calls</li>
+            <li>✔️ Weekly Friday Cumulative Profit Dashboard</li>
+          </ul>
+        </div>
+        <a href="#audit" class="btn-primary" style="text-align:center;">Start Free 5-Load Audit</a>
+      </div>
+
+      <div class="price-card pop">
+        <div>
+          <div class="p-tag">★ Most Popular — Growing Fleets (3–5 Trucks)</div>
+          <div class="p-amt">$900 <span>/ truck / mo</span></div>
+          <ul class="p-list">
+            <li>✔️ Everything in Owner-Operator Tier</li>
+            <li>✔️ Multi-truck corridor planning (zero self-competition)</li>
+            <li>✔️ Per-truck Broker Scorecard &amp; Blacklist tracking</li>
+            <li>✔️ Bi-weekly &amp; Monthly Cumulative Savings Reports</li>
+          </ul>
+        </div>
+        <a href="#audit" class="btn-primary" style="text-align:center;">Start Free 5-Load Audit</a>
+      </div>
+
+      <div class="price-card">
+        <div>
+          <div class="p-tag">Scaling Fleets (6+ Trucks)</div>
+          <div class="p-amt">$850 <span>/ truck / mo</span></div>
+          <ul class="p-list">
+            <li>✔️ Volume fleet flat-rate pricing (custom enterprise quotes available)</li>
+            <li>✔️ Dedicated dispatch ops pod &amp; priority lane planning</li>
+            <li>✔️ Fuel, 90-day insurance &amp; refi cost-slashing audits</li>
+            <li>✔️ Direct regional shipper corridor development</li>
+          </ul>
+        </div>
+        <a href="#audit" class="btn-primary" style="text-align:center;">Request Fleet Call</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="audit">
+  <div class="sec-card">
+    <div class="sec-head">
+      <h2>Claim Your Free 5-Load Interactive Profit &amp; Leak Audit</h2>
+      <p>Takes 30 seconds. No obligation, no sales spam — just real math on your last 5 loads.</p>
+    </div>
+    <form onsubmit="handleAudit(event)">
+      <div class="form-grid">
+        <div><label>Your Name *</label><input id="fName" required placeholder="e.g., Marcus Johnson" /></div>
+        <div><label>Phone Number *</label><input id="fPhone" required placeholder="(555) 123-4567" /></div>
+        <div><label>Company Name / MC #</label><input id="fMc" placeholder="e.g., Apex Freight LLC / MC-123456" /></div>
+        <div>
+          <label>Fleet Size &amp; Primary Equipment *</label>
+          <select id="fEquip">
+            <option>1–2 Trucks — Reefer</option>
+            <option>3–5 Trucks — Reefer</option>
+            <option>1–2 Trucks — Flatbed / Step Deck</option>
+            <option>3–5 Trucks — Flatbed / Step Deck</option>
+            <option>6+ Trucks — Multi-Equipment Fleet</option>
+            <option>Dry Van / Power Only</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:16px; display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+        <button type="submit" class="btn-primary">Request My Free 5-Load Audit →</button>
+        <span style="font-size:13px; color:var(--muted);">Or call/text Malik Raymond Webb directly at <strong>(725) 235-9163</strong></span>
+      </div>
+    </form>
+    <div class="form-out" id="formOut"></div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="sec-card">
+    <div class="sec-head">
+      <h2>Frequently Asked Questions</h2>
+      <p>Straight answers before you ever spend a dollar.</p>
+    </div>
+    <details open>
+      <summary>Do you ever touch my freight money or force me to take loads?</summary>
+      <p>Never. You operate under your own MC authority, you approve every single load before it is booked, and brokers or your factoring company pay you directly. We operate strictly as your flat-fee dispatch operations partner.</p>
+    </details>
+    <details>
+      <summary>How does the $250 7-Day Proof Trial work?</summary>
+      <p>You pay $250 flat to test our dispatch execution, broker negotiations, and Friday profit dashboard live for 7 days. If you don't love the math, you get 100% of your $250 back. If you stay, that $250 credits toward your first month ($750 balance for 1 truck), then flat billing runs on the 1st.</p>
+    </details>
+    <details>
+      <summary>What documents do I need to get started?</summary>
+      <p>Active MC Authority (6+ months recommended for best broker access), Certificate of Insurance ($1M Auto Liability / $100K Cargo), W-9, and Notice of Assignment (if you use a factoring company).</p>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <strong>Webb Fleet Ops</strong> • Veteran-Led Independent Freight Dispatch &amp; Fleet Profit Operations • Las Vegas, NV<br/>
+  Direct Business Line: <a href="tel:7252359163" style="color:var(--blue);font-weight:700;">(725) 235-9163</a> • Email: <a href="mailto:therealwebb96@gmail.com" style="color:var(--blue);font-weight:700;">therealwebb96@gmail.com</a>
+</footer>
+
+<script>
+  function calcSavings() {
+    const trucks = Number(document.getElementById('inTrucks').value);
+    const grossPer = Number(document.getElementById('inGross').value);
+    document.getElementById('lblTrucks').textContent = trucks + (trucks === 1 ? ' Truck' : ' Trucks');
+    document.getElementById('lblGross').textContent = '$' + grossPer.toLocaleString() + ' / mo';
+
+    const pctCost = Math.round(trucks * grossPer * 0.08);
+    const flatRate = trucks <= 2 ? 1000 : (trucks <= 5 ? 900 : 850);
+    const flatCost = trucks * flatRate;
+    const diff = pctCost - flatCost;
+
+    document.getElementById('outPct').textContent = '$' + pctCost.toLocaleString();
+    document.getElementById('outFlat').textContent = '$' + flatCost.toLocaleString();
+    const banner = document.getElementById('outSave');
+    if (diff > 0) {
+      banner.textContent = `You Keep $${diff.toLocaleString()}/mo ($${(diff * 12).toLocaleString()}/yr) Extra in Your Pocket!`;
+    } else {
+      banner.textContent = `Flat predictable pricing at $${flatRate}/truck — zero penalty as your gross grows!`;
+    }
+  }
+
+  function handleAudit(e) {
+    e.preventDefault();
+    const name = document.getElementById('fName').value.trim();
+    const phone = document.getElementById('fPhone').value.trim();
+    const mc = document.getElementById('fMc').value.trim() || 'Not provided';
+    const equip = document.getElementById('fEquip').value;
+    const subj = encodeURIComponent(`FREE 5-Load Audit Request — ${name} (${equip})`);
+    const body = encodeURIComponent(`Hi Malik,\n\nI'd like my FREE 5-Load Profit & Leak Audit.\n\nName: ${name}\nPhone: ${phone}\nCompany/MC: ${mc}\nFleet/Equipment: ${equip}\n\n(Attaching or ready to send my last 5 rate cons)`);
+    const out = document.getElementById('formOut');
+    out.style.display = 'block';
+    out.innerHTML = `<strong>✅ Audit Request Ready, ${name}!</strong><br/>Click below to send directly to Malik Raymond Webb (or text <strong>"AUDIT"</strong> to <strong>(725) 235-9163</strong>):<br/><a href="mailto:therealwebb96@gmail.com?subject=${subj}&body=${body}" style="display:inline-block;margin-top:8px;background:#16a34a;color:#fff;padding:9px 14px;border-radius:8px;text-decoration:none;font-weight:800;">Open Ready-to-Send Audit Email →</a>`;
+  }
+  calcSavings();
+</script>
+</body>
+</html>
